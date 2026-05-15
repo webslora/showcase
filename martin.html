@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martineum Café · Bratislava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-dark:   #0E3D38;
+    --teal:        #155F57;
+    --teal-mid:    #1C7168;
+    --teal-light:  #2A8C80;
+    --cream:       #F2EDE3;
+    --cream-warm:  #EDE6D8;
+    --cream-deep:  #D9CFBB;
+    --off-white:   #FAF7F2;
+    --muted:       #7A9E99;
+    --text-light:  rgba(242,237,227,0.72);
+    --border-teal: rgba(42,140,128,0.22);
+    --border-cream:rgba(242,237,227,0.18);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: var(--teal-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.6rem 5rem;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(14,61,56,0.96);
+    backdrop-filter: blur(14px);
+    padding: 1rem 5rem;
+    box-shadow: 0 1px 0 var(--border-cream);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.8rem;
+    text-decoration: none;
+  }
+  .nav-logo-icon { width: 34px; height: 34px; opacity: 0.9; }
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--teal-dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; }
+  .shape-blob {
+    position: absolute;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    background: var(--teal);
+  }
+  .blob-1 {
+    width: 600px; height: 600px;
+    top: -100px; right: -100px;
+    opacity: 0.35;
+    animation: morphBlob 14s ease-in-out infinite alternate;
+  }
+  .blob-2 {
+    width: 400px; height: 400px;
+    bottom: -80px; left: 10%;
+    opacity: 0.2;
+    animation: morphBlob 18s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes morphBlob {
+    0%   { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    50%  { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; }
+    100% { border-radius: 70% 30% 50% 50% / 30% 70% 30% 70%; }
+  }
+
+  .hero-botanicals {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative; z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    min-height: 100vh;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 9rem 5rem 8rem 6rem;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.2rem;
+    opacity: 0;
+    animation: slideIn 0.9s ease 0.3s forwards;
+  }
+  .eyebrow-line { width: 36px; height: 1px; background: var(--teal-light); }
+  .eyebrow-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    font-weight: 400;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.8rem, 5.5vw, 5.8rem);
+    font-weight: 300;
+    line-height: 1.06;
+    color: var(--cream);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: slideIn 0.9s ease 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--cream-deep); font-weight: 300; }
+  .hero-sub {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.9;
+    max-width: 370px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: slideIn 0.9s ease 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 2rem;
+    opacity: 0;
+    animation: slideIn 0.9s ease 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--cream);
+    color: var(--teal-dark);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.35s ease;
+  }
+  .btn-primary:hover {
+    background: var(--cream-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+  .btn-ghost {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--cream); }
+  @keyframes slideIn {
+    from { opacity:0; transform: translateY(22px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-logo-display {
+    position: relative; z-index: 2;
+    text-align: center;
+    animation: fadeScale 1.2s ease 0.4s both;
+  }
+  @keyframes fadeScale {
+    from { opacity:0; transform: scale(0.92); }
+    to   { opacity:1; transform: scale(1); }
+  }
+  .logo-ring-outer {
+    width: 320px; height: 320px;
+    border: 1px solid var(--border-cream);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: rotateSlow 60s linear infinite;
+  }
+  .logo-ring-outer::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--teal-light);
+    border-radius: 50%;
+  }
+  .logo-ring-inner {
+    width: 260px; height: 260px;
+    border: 1px solid rgba(242,237,227,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  @keyframes rotateSlow { to { transform: rotate(360deg); } }
+  .logo-center {
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    animation: counterRotate 60s linear infinite;
+  }
+  @keyframes counterRotate { to { transform: rotate(-360deg); } }
+  .logo-svg-icon { width: 80px; opacity: 0.85; }
+  .logo-center-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+  .logo-center-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  .section-label {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 28px; height: 1px;
+    background: var(--teal-mid);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 3.5vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--teal-dark);
+  }
+  .section-title em { font-style: italic; color: var(--teal-mid); }
+
+  /* ─── ABOUT ─── */
+  .about {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: var(--off-white);
+    position: relative; overflow: hidden;
+  }
+  .about-visual {
+    background: var(--teal-dark);
+    position: relative;
+    min-height: 580px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .botanical-fill {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 90% at 50% 50%, var(--teal) 0%, var(--teal-dark) 100%);
+  }
+  .botanical-svg-wrap {
+    position: relative; z-index: 2;
+    text-align: center; padding: 3rem;
+  }
+  .botanical-svg-wrap svg { width: 280px; opacity: 0.15; }
+  .about-center-badge {
+    position: absolute; z-index: 3;
+    width: 130px; height: 130px;
+    border: 1px solid var(--border-cream);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    background: rgba(14,61,56,0.65);
+    backdrop-filter: blur(4px);
+  }
+  .badge-top { font-size: 0.52rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .badge-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-style: italic;
+    color: var(--cream); line-height: 1; margin: 0.3rem 0;
+  }
+  .badge-bottom { font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .about-quote {
+    position: absolute; bottom: 2.5rem; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic;
+    color: rgba(242,237,227,0.3);
+    padding: 0 3rem; z-index: 3;
+  }
+
+  .about-content {
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .about-body {
+    font-size: 0.86rem; font-weight: 300; line-height: 1.95;
+    color: #5A7370; max-width: 440px; margin: 1.4rem 0 2.5rem;
+  }
+  .features-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: -1rem; }
+  .feature-chip {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.68rem; letter-spacing: 0.08em;
+    color: var(--teal-mid); font-weight: 400;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border-teal);
+    border-radius: 999px;
+  }
+  .about-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, var(--teal-light), transparent);
+    opacity: 0.2; margin: 2.5rem 0;
+  }
+  .stats-row { display: flex; gap: 2.5rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 300;
+    color: var(--teal-dark); line-height: 1;
+  }
+  .stat-num sup { font-size: 1.2rem; color: var(--teal-mid); }
+  .stat-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ─── FEATURES STRIP ─── */
+  .features-strip {
+    background: var(--cream-warm);
+    padding: 5rem 6rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--cream-deep);
+    border-bottom: 1px solid var(--cream-deep);
+  }
+  .feature-card {
+    padding: 3rem 2.5rem; text-align: center;
+    position: relative; transition: background 0.3s;
+  }
+  .feature-card:hover { background: rgba(21,95,87,0.04); }
+  .feature-card + .feature-card::before {
+    content: ''; position: absolute; left: 0; top: 15%; bottom: 15%;
+    width: 1px; background: var(--cream-deep);
+  }
+  .feature-icon-wrap {
+    width: 60px; height: 60px;
+    border: 1px solid var(--border-teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem; font-size: 1.4rem;
+    color: var(--teal-mid); transition: all 0.3s;
+  }
+  .feature-card:hover .feature-icon-wrap { background: var(--teal-mid); color: var(--cream); }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400;
+    color: var(--teal-dark); margin-bottom: 0.6rem;
+  }
+  .feature-desc { font-size: 0.75rem; font-weight: 300; color: #7A9E99; line-height: 1.7; max-width: 180px; margin: 0 auto; }
+
+  /* ─── MENU ─── */
+  .menu-section {
+    background: var(--teal-dark);
+    padding: 7rem 6rem; position: relative; overflow: hidden;
+  }
+  .menu-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 0% 50%, rgba(28,113,104,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 100% 20%, rgba(21,95,87,0.25) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .menu-bg-text {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20rem; font-weight: 300;
+    color: rgba(242,237,227,0.025);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap; pointer-events: none; letter-spacing: -0.05em;
+  }
+  .menu-header { text-align: center; margin-bottom: 5rem; position: relative; z-index: 2; }
+  .menu-header .section-label { justify-content: center; color: var(--muted); }
+  .menu-header .section-label::before { background: var(--muted); }
+  .menu-header .section-title { color: var(--cream); margin-top: 0.5rem; }
+  .menu-header .section-title em { color: var(--teal-light); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border-cream);
+    max-width: 1080px; margin: 0 auto;
+    position: relative; z-index: 2;
+    border: 1px solid var(--border-cream);
+  }
+  .menu-cat {
+    background: rgba(14,61,56,0.95);
+    padding: 3rem 2.5rem; transition: background 0.4s;
+  }
+  .menu-cat:hover { background: rgba(21,95,87,0.9); }
+  .menu-cat-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 2rem; padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-cream);
+  }
+  .cat-icon-wrap {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border-cream); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .menu-cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400;
+    color: var(--cream); letter-spacing: 0.04em;
+  }
+  .menu-items { list-style: none; }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 0.7rem 0; border-bottom: 1px solid rgba(242,237,227,0.05);
+  }
+  .menu-item:last-child { border: none; }
+  .item-info { flex: 1; }
+  .item-name { font-size: 0.8rem; font-weight: 300; color: rgba(242,237,227,0.82); letter-spacing: 0.03em; }
+  .item-desc { font-size: 0.66rem; color: var(--muted); font-style: italic; margin-top: 0.2rem; }
+  .item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--cream-deep);
+    margin-left: 1rem; flex-shrink: 0; font-weight: 300;
+  }
+
+  /* ─── ATMOSPHERE ─── */
+  .atmosphere {
+    padding: 7rem 6rem; background: var(--off-white);
+    position: relative; overflow: hidden;
+  }
+  .atmosphere::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 260px; height: 380px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 380'%3E%3Cg opacity='0.07' fill='%231C7168'%3E%3Cellipse cx='180' cy='190' rx='70' ry='140' transform='rotate(-15 180 190)'/%3E%3Cellipse cx='120' cy='120' rx='40' ry='80' transform='rotate(10 120 120)'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top/contain;
+    pointer-events: none;
+  }
+  .atm-top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .atm-link {
+    font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--teal-mid); text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+    transition: gap 0.3s, color 0.3s;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border-teal);
+  }
+  .atm-link:hover { gap: 1.1rem; color: var(--teal-dark); }
+
+  .gallery-mosaic {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 280px 260px;
+    gap: 4px; max-width: 1080px;
+  }
+  .g-tile { background: var(--teal-dark); position: relative; overflow: hidden; cursor: pointer; }
+  .g-tile:first-child { grid-row: span 2; }
+  .tile-inner { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .g-tile:hover .tile-inner { transform: scale(1.06); }
+  .ti-1 { background: linear-gradient(145deg, #0E3D38 0%, #155F57 100%); }
+  .ti-2 { background: linear-gradient(135deg, #1A5248 0%, #0E3D38 100%); }
+  .ti-3 { background: linear-gradient(145deg, #124A42 0%, #0A2E2A 100%); }
+  .ti-4 { background: linear-gradient(135deg, #0F4039 0%, #1C7168 60%, #0E3D38 100%); }
+  .ti-5 { background: linear-gradient(145deg, #163D38 0%, #1C7168 100%); }
+  .tile-botanical {
+    position: absolute; inset: 0; opacity: 0.09;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tile-botanical svg { width: 55%; height: 55%; fill: var(--cream); }
+  .tile-botanical.lg svg { width: 80%; height: 80%; }
+  .tile-label {
+    position: absolute; bottom: 1.4rem; left: 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; font-style: italic;
+    color: rgba(242,237,227,0.4);
+  }
+  .tile-label.lg { font-size: 1.2rem; bottom: 2rem; left: 2rem; }
+
+  /* ─── LOCATION ─── */
+  .location-section { display: grid; grid-template-columns: 1fr 1fr; background: var(--teal-dark); }
+  .location-info {
+    padding: 6.5rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .location-info::after {
+    content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border-cream);
+  }
+  .location-info .section-label { color: var(--muted); }
+  .location-info .section-label::before { background: var(--muted); }
+  .location-info .section-title { color: var(--cream); margin-bottom: 2.5rem; }
+  .location-info .section-title em { color: var(--teal-light); }
+
+  .contact-list { display: flex; flex-direction: column; }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    padding: 1.4rem 0; border-bottom: 1px solid var(--border-cream);
+  }
+  .contact-row:first-child { border-top: 1px solid var(--border-cream); }
+  .c-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border: 1px solid var(--border-cream); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: var(--teal-light); margin-top: 0.1rem;
+  }
+  .c-label { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+  .c-val { font-size: 0.85rem; color: rgba(242,237,227,0.78); font-weight: 300; line-height: 1.6; }
+  .c-val a { color: inherit; text-decoration: none; transition: color 0.3s; }
+  .c-val a:hover { color: var(--cream); }
+  .hours-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1.5rem; }
+  .hday { font-size: 0.77rem; color: rgba(242,237,227,0.55); font-weight: 300; }
+  .htime { font-size: 0.77rem; color: rgba(242,237,227,0.78); text-align: right; }
+
+  .map-side {
+    background: var(--teal); position: relative;
+    min-height: 460px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .map-grid-bg {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(242,237,227,0.04) 50px),
+      repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(242,237,227,0.04) 50px);
+  }
+  .map-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+  .map-pin-anim {
+    font-size: 3.2rem; display: block;
+    animation: pinBounce 2.5s ease-in-out infinite; margin-bottom: 1rem;
+  }
+  @keyframes pinBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .map-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; font-style: italic;
+    color: var(--cream); margin-bottom: 0.4rem;
+  }
+  .map-addr { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-light); text-transform: uppercase; margin-bottom: 2rem; }
+  .map-btn {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    border: 1px solid var(--border-cream); color: var(--cream);
+    padding: 0.9rem 2rem; text-decoration: none;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .map-btn:hover { background: var(--cream); color: var(--teal-dark); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #081F1C; padding: 2.5rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(242,237,227,0.06);
+  }
+  .footer-logo { display: flex; align-items: center; gap: 0.7rem; }
+  .footer-logo svg { width: 26px; opacity: 0.5; }
+  .footer-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; letter-spacing: 0.2em;
+    color: rgba(242,237,227,0.45); text-transform: uppercase; font-weight: 300;
+  }
+  .footer-copy { font-size: 0.62rem; color: rgba(122,158,153,0.4); letter-spacing: 0.08em; }
+  .footer-socials { display: flex; gap: 0.8rem; }
+  .soc-btn {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(242,237,227,0.12); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(242,237,227,0.35); text-decoration: none;
+    font-size: 0.72rem; transition: all 0.3s;
+  }
+  .soc-btn:hover { border-color: var(--teal-light); color: var(--teal-light); background: rgba(42,140,128,0.1); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s ease, transform 0.85s ease; }
+  .reveal.in { opacity:1; transform: translateY(0); }
+  .d1 { transition-delay: 0.12s; }
+  .d2 { transition-delay: 0.24s; }
+  .d3 { transition-delay: 0.38s; }
+  .d4 { transition-delay: 0.52s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-left { padding: 9rem 2.5rem 4rem; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .about-visual { min-height: 300px; }
+    .about-content { padding: 4rem 2.5rem; }
+    .menu-section { padding: 5rem 2.5rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .features-strip { grid-template-columns: 1fr 1fr; padding: 4rem 2.5rem; }
+    .atmosphere { padding: 5rem 2.5rem; }
+    .atm-top { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 180px 180px; }
+    .g-tile:first-child { grid-row: 1; grid-column: span 2; }
+    .location-section { grid-template-columns: 1fr; }
+    .location-info { padding: 4rem 2.5rem; }
+    .location-info::after { display: none; }
+    .map-side { min-height: 300px; }
+    footer { flex-direction: column; gap: 1.2rem; padding: 2rem 2.5rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .features-strip { grid-template-columns: 1fr; }
+    .feature-card + .feature-card::before { display: none; }
+    .gallery-mosaic { grid-template-columns: 1fr; grid-template-rows: repeat(5, 180px); }
+    .g-tile:first-child { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG symbols -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ico-crown" viewBox="0 0 120 90">
+    <g fill="none" stroke="rgba(255,255,255,1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="60" y1="4" x2="60" y2="14"/>
+      <circle cx="60" cy="3" r="2.5" fill="currentColor" stroke="none"/>
+      <!-- Main arch body -->
+      <path d="M18 70 L18 44 Q36 16 60 30 Q84 16 102 44 L102 70 Z"/>
+      <!-- Base lines -->
+      <line x1="18" y1="70" x2="102" y2="70"/>
+      <line x1="18" y1="78" x2="102" y2="78"/>
+      <!-- Inner arch -->
+      <path d="M40 70 L40 50 Q60 36 80 50 L80 70"/>
+      <!-- Side pillars hint -->
+      <line x1="29" y1="70" x2="22" y2="48"/>
+      <line x1="91" y1="70" x2="98" y2="48"/>
+    </g>
+  </symbol>
+
+  <symbol id="ico-leaf" viewBox="0 0 80 120">
+    <path d="M40 115 C40 115 5 82 8 48 C11 15 40 5 40 5 C40 5 69 15 72 48 C75 82 40 115 40 115Z" fill="currentColor"/>
+    <line x1="40" y1="8" x2="40" y2="112" stroke="rgba(0,0,0,0.25)" stroke-width="1.2" fill="none"/>
+    <line x1="40" y1="38" x2="21" y2="56" stroke="rgba(0,0,0,0.12)" stroke-width="1" fill="none"/>
+    <line x1="40" y1="55" x2="59" y2="70" stroke="rgba(0,0,0,0.12)" stroke-width="1" fill="none"/>
+    <line x1="40" y1="72" x2="18" y2="87" stroke="rgba(0,0,0,0.12)" stroke-width="1" fill="none"/>
+  </symbol>
+
+  <symbol id="ico-branch" viewBox="0 0 200 300">
+    <g stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M100 290 L100 10"/>
+      <path d="M100 70 C85 60 55 50 30 65"/>
+      <path d="M100 110 C115 100 148 90 172 105"/>
+      <path d="M100 150 C86 140 62 132 40 145"/>
+      <path d="M100 190 C114 180 142 172 162 185"/>
+      <path d="M100 230 C88 222 68 216 50 228"/>
+    </g>
+    <ellipse cx="22" cy="58" rx="19" ry="11" transform="rotate(-28 22 58)" fill="currentColor" opacity="0.55"/>
+    <ellipse cx="180" cy="98" rx="19" ry="11" transform="rotate(18 180 98)" fill="currentColor" opacity="0.55"/>
+    <ellipse cx="34" cy="140" rx="17" ry="10" transform="rotate(-22 34 140)" fill="currentColor" opacity="0.55"/>
+    <ellipse cx="168" cy="178" rx="17" ry="10" transform="rotate(14 168 178)" fill="currentColor" opacity="0.55"/>
+    <ellipse cx="44" cy="222" rx="15" ry="9" transform="rotate(-18 44 222)" fill="currentColor" opacity="0.55"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 120 90" fill="none">
+      <use href="#ico-crown" stroke="var(--cream)"/>
+    </svg>
+    <span class="nav-logo-text">Martineum Café</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">O nás</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#atmosphere">Atmosféra</a></li>
+    <li><a href="#location">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape-blob blob-1"></div>
+    <div class="shape-blob blob-2"></div>
+  </div>
+
+  <svg class="hero-botanicals" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.055" fill="#F2EDE3" transform="translate(1100 -60) rotate(15)">
+      <use href="#ico-leaf" width="180" height="270"/>
+    </g>
+    <g opacity="0.05" fill="#F2EDE3" stroke="#F2EDE3" stroke-width="0.5" transform="translate(-30 480) rotate(-8) scale(0.95)">
+      <use href="#ico-branch" width="200" height="300"/>
+    </g>
+    <g opacity="0.035" fill="#F2EDE3" transform="translate(820 580) rotate(-20) scale(0.65)">
+      <use href="#ico-leaf" width="80" height="120"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Bratislava · Staré Mesto · Rudnayovo námestie</span>
+      </div>
+      <h1 class="hero-title">
+        Kaviareň<br>
+        <em>v srdci</em><br>
+        Bratislavy
+      </h1>
+      <p class="hero-sub">
+        V tieni katedrály sv. Martina, kde história stretáva prítomnosť.
+        Miesto pre pomalé rána, priateľské stretnutia
+        a kávu, ktorú si zapamätáte.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">
+          Zobraziť menu
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#location" class="btn-ghost">Kde nás nájdete →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-logo-display">
+        <div class="logo-ring-outer">
+          <div class="logo-ring-inner">
+            <div class="logo-center">
+              <svg class="logo-svg-icon" viewBox="0 0 120 90" fill="none" stroke="var(--cream)">
+                <use href="#ico-crown" stroke-width="2.2"/>
+              </svg>
+              <div class="logo-center-name">Martineum</div>
+              <div class="logo-center-sub">café</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="botanical-fill"></div>
+    <div class="botanical-svg-wrap">
+      <svg viewBox="0 0 200 300" fill="var(--cream)" stroke="var(--cream)" stroke-width="0.5" xmlns="http://www.w3.org/2000/svg">
+        <use href="#ico-branch"/>
+      </svg>
+    </div>
+    <div class="about-center-badge">
+      <span class="badge-top">Kaviareň</span>
+      <span class="badge-main">BL</span>
+      <span class="badge-bottom">Staré Mesto</span>
+    </div>
+    <div class="about-quote">"Slow coffee, slow life"</div>
+  </div>
+  <div class="about-content">
+    <div class="section-label reveal">O Martineum Café</div>
+    <h2 class="section-title reveal d1">Viac než len<br><em>šálka kávy</em></h2>
+    <p class="about-body reveal d2">
+      Martineum Café leží na Rudnayovom námestí, v samom srdci historickej Bratislavy —
+      len pár krokov od ikonickej Katedrály svätého Martina.
+      Sme útočiskom pre tých, ktorí hľadajú pokoj uprostred ruchu mesta.
+    </p>
+    <p class="about-body reveal d2" style="margin-top:-0.8rem">
+      Veríme v pomalé, vedomé momenty — kvalitnú kávu, čerstvé suroviny
+      a priestor, kde sa každý cíti vítaný. Naši baristovia pristupujú
+      ku každej šálke s rovnakou starostlivosťou ako remeselník k dielu.
+    </p>
+    <div class="features-row reveal d3">
+      <div class="feature-chip">🌿 Prírodné suroviny</div>
+      <div class="feature-chip">☕ Výberová káva</div>
+      <div class="feature-chip">🏛️ Historické centrum</div>
+    </div>
+    <div class="about-divider reveal d3"></div>
+    <div class="stats-row reveal d4">
+      <div>
+        <div class="stat-num">100<sup>+</sup></div>
+        <div class="stat-label">Hostí denne</div>
+      </div>
+      <div>
+        <div class="stat-num">15<sup>+</sup></div>
+        <div class="stat-label">Druhov kávy</div>
+      </div>
+      <div>
+        <div class="stat-num">4<sup>★</sup></div>
+        <div class="stat-label">Hodnotenie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="feature-card reveal">
+    <div class="feature-icon-wrap">🌱</div>
+    <div class="feature-title">Udržateľnosť</div>
+    <p class="feature-desc">Zrnká zo zodpovedných zdrojov, biologicky rozložiteľné obaly</p>
+  </div>
+  <div class="feature-card reveal d1">
+    <div class="feature-icon-wrap">🫧</div>
+    <div class="feature-title">Remeselná káva</div>
+    <p class="feature-desc">Každá šálka pripravená s precíznosťou a láskou k remeslu</p>
+  </div>
+  <div class="feature-card reveal d2">
+    <div class="feature-icon-wrap">🍃</div>
+    <div class="feature-title">Čerstvé jedlo</div>
+    <p class="feature-desc">Sezónne suroviny, lokálni dodávatelia, denne menené pečivo</p>
+  </div>
+  <div class="feature-card reveal d3">
+    <div class="feature-icon-wrap">🏛️</div>
+    <div class="feature-title">Historické miesto</div>
+    <p class="feature-desc">V tieni katedrály sv. Martina, v srdci Starého Mesta</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-bg-text">MENU</div>
+  <div class="menu-header">
+    <div class="section-label">Ponuka</div>
+    <h2 class="section-title">Naše <em>Menu</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-cat reveal">
+      <div class="menu-cat-header">
+        <div class="cat-icon-wrap">☕</div>
+        <div class="menu-cat-name">Espresso & Káva</div>
+      </div>
+      <ul class="menu-items">
+        <li class="menu-item"><div class="item-info"><div class="item-name">Espresso</div><div class="item-desc">Intenzívne, plné telo</div></div><div class="item-price">2,20 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Americano</div><div class="item-desc">Espresso s horúcou vodou</div></div><div class="item-price">2,50 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Cappuccino</div><div class="item-desc">Jemná pena, zlatý pomer</div></div><div class="item-price">3,20 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Flat White</div><div class="item-desc">Double ristretto, mikropena</div></div><div class="item-price">3,50 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Latte</div><div class="item-desc">Krémový, jemný</div></div><div class="item-price">3,80 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Cortado</div><div class="item-desc">Espresso s malým mliekom</div></div><div class="item-price">3,00 €</div></li>
+      </ul>
+    </div>
+    <div class="menu-cat reveal d1">
+      <div class="menu-cat-header">
+        <div class="cat-icon-wrap">✨</div>
+        <div class="menu-cat-name">Špeciality</div>
+      </div>
+      <ul class="menu-items">
+        <li class="menu-item"><div class="item-info"><div class="item-name">Cold Brew</div><div class="item-desc">18h lúhovanie, hladká chuť</div></div><div class="item-price">4,20 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Matcha Latte</div><div class="item-desc">Japonský zelený čaj, rastlinné mlieko</div></div><div class="item-price">4,50 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Turecká káva</div><div class="item-desc">Tradičná príprava v džezve</div></div><div class="item-price">2,80 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Pour Over</div><div class="item-desc">Filtrovaná, výberové zrno</div></div><div class="item-price">4,80 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Sezónna špeciálna</div><div class="item-desc">Podľa aktuálnej ponuky</div></div><div class="item-price">5,00 €</div></li>
+      </ul>
+    </div>
+    <div class="menu-cat reveal d2">
+      <div class="menu-cat-header">
+        <div class="cat-icon-wrap">🥐</div>
+        <div class="menu-cat-name">Jedlo & Pečivo</div>
+      </div>
+      <ul class="menu-items">
+        <li class="menu-item"><div class="item-info"><div class="item-name">Croissant</div><div class="item-desc">Čerstvý, maslový, denná dodávka</div></div><div class="item-price">2,50 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Avocado toast</div><div class="item-desc">Kysnutý chlieb, vajce, semienka</div></div><div class="item-price">6,90 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Granola bowl</div><div class="item-desc">Jogurt, sezónne ovocie, med</div></div><div class="item-price">5,50 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Domáci koláč</div><div class="item-desc">Denná sezónna ponuka</div></div><div class="item-price">3,20 €</div></li>
+        <li class="menu-item"><div class="item-info"><div class="item-name">Sendvič dňa</div><div class="item-desc">Lokálne ingrediencie</div></div><div class="item-price">5,90 €</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section class="atmosphere" id="atmosphere">
+  <div class="atm-top">
+    <div>
+      <div class="section-label reveal">Atmosféra</div>
+      <h2 class="section-title reveal d1">Náš <em>priestor</em></h2>
+    </div>
+    <a href="https://www.facebook.com/martineumcafe/" target="_blank" class="atm-link reveal d2">
+      Sledujte nás na Facebooku →
+    </a>
+  </div>
+
+  <div class="gallery-mosaic">
+    <div class="g-tile">
+      <div class="tile-inner ti-1"></div>
+      <div class="tile-botanical lg">
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+          <use href="#ico-branch" fill="currentColor" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="tile-label lg">Interiér kaviarne</div>
+    </div>
+    <div class="g-tile">
+      <div class="tile-inner ti-2"></div>
+      <div class="tile-botanical">
+        <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><use href="#ico-leaf"/></svg>
+      </div>
+      <div class="tile-label">Latte art</div>
+    </div>
+    <div class="g-tile">
+      <div class="tile-inner ti-3"></div>
+      <div class="tile-botanical">
+        <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><use href="#ico-leaf" transform="rotate(180 40 60)"/></svg>
+      </div>
+      <div class="tile-label">Terasa</div>
+    </div>
+    <div class="g-tile">
+      <div class="tile-inner ti-4"></div>
+      <div class="tile-botanical">
+        <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
+          <use href="#ico-crown" stroke="currentColor" fill="none" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="tile-label">Výhľad na katedrálu</div>
+    </div>
+    <div class="g-tile">
+      <div class="tile-inner ti-5"></div>
+      <div class="tile-botanical">
+        <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><use href="#ico-leaf" transform="rotate(25 40 60)"/></svg>
+      </div>
+      <div class="tile-label">Čerstvé pečivo</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="location-info">
+    <svg style="position:absolute;right:2.5rem;bottom:2.5rem;width:110px;opacity:0.04;fill:var(--cream)" viewBox="0 0 80 120">
+      <use href="#ico-leaf"/>
+    </svg>
+    <div class="section-label reveal">Kde nás nájdete</div>
+    <h2 class="section-title reveal d1">Navštívte<br><em>nás</em></h2>
+    <div class="contact-list">
+      <div class="contact-row reveal d1">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label">Adresa</div>
+          <div class="c-val">Rudnayovo námestie<br>Bratislava — Staré Mesto</div>
+        </div>
+      </div>
+      <div class="contact-row reveal d2">
+        <div class="c-icon">✉</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-val"><a href="mailto:martineumcafe@gmail.com">martineumcafe@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-row reveal d3">
+        <div class="c-icon">🕐</div>
+        <div>
+          <div class="c-label">Otváracie hodiny</div>
+          <div class="c-val">
+            <div class="hours-grid">
+              <span class="hday">Po – Piatok</span><span class="htime">08:00 – 20:00</span>
+              <span class="hday">Sobota</span><span class="htime">09:00 – 18:00</span>
+              <span class="hday">Nedeľa</span><span class="htime">10:00 – 17:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-row reveal d4">
+        <div class="c-icon" style="font-family:serif;font-weight:bold;font-size:1rem">f</div>
+        <div>
+          <div class="c-label">Facebook</div>
+          <div class="c-val"><a href="https://www.facebook.com/martineumcafe/" target="_blank">@martineumcafe</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-side">
+    <div class="map-grid-bg"></div>
+    <div class="map-content">
+      <span class="map-pin-anim">📍</span>
+      <div class="map-name">Martineum Café</div>
+      <div class="map-addr">Rudnayovo námestie · Bratislava</div>
+      <a href="https://maps.app.goo.gl/2yVE36hYxfyFVEQ67" target="_blank" class="map-btn">
+        Otvoriť v Google Maps →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 120 90" fill="none">
+      <use href="#ico-crown" stroke="var(--cream)" stroke-width="2"/>
+    </svg>
+    <span class="footer-logo-text">Martineum Café</span>
+  </div>
+  <div class="footer-copy">© 2025 Martineum Café · Bratislava · Rudnayovo námestie</div>
+  <div class="footer-socials">
+    <a href="https://www.facebook.com/martineumcafe/" target="_blank" class="soc-btn" title="Facebook">f</a>
+    <a href="mailto:martineumcafe@gmail.com" class="soc-btn" title="Email">✉</a>
+    <a href="https://maps.app.goo.gl/2yVE36hYxfyFVEQ67" target="_blank" class="soc-btn" title="Mapa">⊙</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+</script>
+</body>
+</html>
