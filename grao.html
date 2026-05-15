@@ -33,7 +33,6 @@
       overflow-x: hidden;
     }
 
-    /* ─── NOISE OVERLAY ─── */
     body::before {
       content: '';
       position: fixed;
@@ -44,7 +43,6 @@
       opacity: 0.5;
     }
 
-    /* ─── HEADER / NAV ─── */
     header {
       position: fixed;
       top: 0;
@@ -81,8 +79,8 @@
       color: var(--c-ink);
       text-decoration: none;
       opacity: 1 !important;
-      transition: opacity 0.2s;
-      background: var(--c-bg);
+      /* transition: opacity 0.2s; */
+      background: var(--c-pale);
       padding: 0.4rem 1rem;
       border-radius: 2px;
     }
@@ -98,7 +96,6 @@
       letter-spacing: 0.1em;
     }
 
-    /* ─── HERO ─── */
     .hero {
       min-height: 100vh;
       display: grid;
@@ -231,7 +228,6 @@
       50% { transform: rotate(45deg) translate(2px,2px); }
     }
 
-    /* ─── MARQUEE ─── */
     .marquee-wrap {
       background: var(--c-accent);
       color: #fff;
@@ -261,7 +257,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ─── SECTION WRAPPER ─── */
     .section {
       padding: 6rem 3rem;
       max-width: 1200px;
@@ -295,7 +290,6 @@
       margin-bottom: 3rem;
     }
 
-    /* ─── MENU GRID ─── */
     .menu-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -351,7 +345,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* ─── PHOTO STRIP ─── */
     .photo-strip {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
@@ -378,7 +371,6 @@
       filter: saturate(1);
     }
 
-    /* ─── MANIFESTO BAND ─── */
     .manifesto {
       background: var(--c-ink);
       color: var(--c-bg);
@@ -436,7 +428,6 @@
 
     .manifesto-link:hover { opacity: 0.7; }
 
-    /* ─── COCKTAILS ─── */
     .cocktails-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -493,7 +484,6 @@
       letter-spacing: 0.02em;
     }
 
-    /* ─── FOOTER ─── */
     footer {
       background: var(--c-pale);
       padding: 5rem 3rem 3rem;
@@ -588,7 +578,6 @@
 
     .footer-bottom a:hover { opacity: 1; color: var(--c-accent); }
 
-    /* ─── ANIMATIONS ─── */
     .fade-up {
       opacity: 0;
       transform: translateY(30px);
@@ -600,7 +589,6 @@
       transform: translateY(0);
     }
 
-    /* ─── MOBILE ─── */
     @media (max-width: 768px) {
       header { padding: 1rem; }
       nav a:not(.nav-reserve) { display: none; }
@@ -639,7 +627,6 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
     <a href="#" class="logo">grão</a>
     <nav>
@@ -650,7 +637,6 @@
     </nav>
   </header>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-left">
       <p class="hero-tag">Jesenského 12, Bratislava</p>
@@ -705,7 +691,6 @@
     </div>
   </div>
 
-  <!-- PHOTO STRIP -->
   <div class="photo-strip">
     <div class="photo-strip-item">
       <img src="https://www.grao.sk/wp-content/uploads/2025/09/ranajky-2025-scaled-e1758029667205.jpg" alt="Raňajky v grão" />
@@ -718,7 +703,6 @@
     </div>
   </div>
 
-  <!-- BREAKFAST MENU -->
   <div id="breakfast" class="section">
     <p class="section-label">menu</p>
     <h2 class="section-title">breakfast<br>&amp; brunch</h2>
@@ -773,7 +757,6 @@
     </div>
   </div>
 
-  <!-- MANIFESTO -->
   <div class="manifesto">
     <p class="manifesto-eyebrow">naša filozofia</p>
     <p class="manifesto-quote">
@@ -784,7 +767,6 @@
     </a>
   </div>
 
-  <!-- COCKTAILS -->
   <div id="cocktails" class="section">
     <p class="section-label">bar</p>
     <h2 class="section-title">cocktails</h2>
@@ -841,7 +823,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer id="contact">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -883,7 +864,6 @@
   </footer>
 
   <script>
-    // Intersection observer for fade-up elements
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
@@ -896,7 +876,6 @@
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-    // Parallax hero image on scroll
     const heroImg = document.querySelector('.hero-right img');
     if (heroImg) {
       window.addEventListener('scroll', () => {
